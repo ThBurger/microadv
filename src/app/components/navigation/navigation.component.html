@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <a (click)="navigateToLanding()" class="brand">Micro Adventures</a>
+    <a (click)="navigateToGenerator()" class="nav-link">Generator</a>
+  </div>
+  <div class="navbar-right">
+    @if (!isLoggedIn()) {
+    <button (click)="navigateToAuth()">Login / Signup</button>
+    } @else {
+    <button (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>

@@ -1,0 +1,87 @@
+<div class="search-page">
+  <nav class="search-nav">
+    <a routerLink="/" class="back-link">← Back to Landing</a>
+    <h1>Discover Micro Adventures</h1>
+  </nav>
+
+  <section class="search-card">
+    <div class="search-fields">
+      <div class="field">
+        <label for="city">City</label>
+        <input id="city" [ngModel]="city()" (ngModelChange)="city.set($event)" placeholder="Enter a city" />
+      </div>
+
+      <div class="field">
+        <label for="duration">Duration</label>
+        <select id="duration" [ngModel]="duration()" (ngModelChange)="duration.set($event)">
+          <option value="any">Any</option>
+          <option value="short">Up to 2h</option>
+          <option value="medium">2 - 4h</option>
+          <option value="long">4+ h</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">Price</label>
+        <select id="price" [ngModel]="price()" (ngModelChange)="price.set($event)">
+          <option value="any">Any</option>
+          <option value="budget">Budget</option>
+          <option value="standard">Standard</option>
+          <option value="premium">Premium</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="type-filter">
+      <span>Activity type</span>
+      <div class="type-buttons">
+        <button type="button" *ngFor="let option of types" [class.active]="type() === option"
+          (click)="type.set(option)">
+          {{ option }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-grid">
+    <div class="map-panel">
+      <div class="map-header">
+        <div>
+          <h2>Map preview</h2>
+          <p>See micro adventures across the city.</p>
+        </div>
+      </div>
+
+      <div class="map-container" #mapContainer></div>
+    </div>
+
+    <div class="list-panel">
+      <div class="list-header">
+        <div>
+          <h2>Available adventures</h2>
+          <p>{{ filteredAdventures().length }} matches found</p>
+        </div>
+      </div>
+
+      <ul class="adventure-list">
+        <li *ngFor="let adventure of filteredAdventures()">
+          <div class="adventure-line">
+            <div>
+              <strong>{{ adventure.title }}</strong>
+              <span>{{ adventure.city }}</span>
+            </div>
+            <div class="badge">{{ adventure.type }}</div>
+          </div>
+          <p>{{ adventure.description }}</p>
+          <div class="meta">
+            <span>Duration: {{ adventure.duration }}</span>
+            <span>Price: {{ adventure.price }}</span>
+          </div>
+          <div class="list-actions">
+            <a [routerLink]="['/discover', adventure.id]">View details</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

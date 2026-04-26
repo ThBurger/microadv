@@ -1,0 +1,41 @@
+<section class="generator">
+  <header class="hero">
+    <h1>Adventure Generator</h1>
+    <p class="subtitle">Quickly create and inspect adventures in Supabase</p>
+  </header>
+
+  <div class="controls">
+    <button class="btn primary" (click)="createAdventure()" [disabled]="loading()">Generate & Save</button>
+    <button class="btn" (click)="loadAdventures()" [disabled]="loading()">Load Adventures</button>
+    <span class="status">{{ message() }}</span>
+  </div>
+
+  <div *ngIf="adventures().length === 0" class="empty">No adventures yet. Generate one!</div>
+
+  <div *ngIf="adventures().length > 0" class="table-wrap">
+    <table class="adventures">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Lat</th>
+          <th>Lng</th>
+          <th>Duration</th>
+          <th>Creator</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let adv of adventures()">
+          <td>{{ adv.title }}</td>
+          <td>{{ adv.description }}</td>
+          <td>{{ adv.latitude }}</td>
+          <td>{{ adv.longitude }}</td>
+          <td>{{ adv.duration_minutes ?? '-' }}</td>
+          <td>{{ adv.creator_id }}</td>
+          <td>{{ adv.created_at }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

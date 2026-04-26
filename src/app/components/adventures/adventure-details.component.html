@@ -1,0 +1,86 @@
+<div class="details-page">
+  <nav class="details-nav">
+    <a routerLink="/discover" class="back-link">← Back to results</a>
+    <h1>Adventure details</h1>
+  </nav>
+
+  <section *ngIf="adventure; else missing" class="details-card">
+    <div class="detail-hero">
+      <div>
+        <span class="hero-badge">{{ adventure.type }}</span>
+        <h2>{{ adventure.title }}</h2>
+        <p>{{ adventure.city }} • {{ adventure.duration }} • {{ adventure.price }}</p>
+      </div>
+    </div>
+
+    <div class="detail-map-panel">
+      <div class="detail-map-header">
+        <div>
+          <h3>Adventure start point</h3>
+          <p>Quick location preview to help you plan your arrival.</p>
+        </div>
+      </div>
+      <div class="detail-map-container" #detailMapContainer></div>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-summary">
+        <p>{{ adventure.description }}</p>
+        <div class="feature-list">
+          <div>
+            <strong>Location</strong>
+            <span>{{ adventure.city }}</span>
+          </div>
+          <div>
+            <strong>Duration</strong>
+            <span>{{ adventure.duration }}</span>
+          </div>
+          <div>
+            <strong>Price</strong>
+            <span>{{ adventure.price }}</span>
+          </div>
+          <div>
+            <strong>Best for</strong>
+            <span>{{ adventure.type === 'spots' ? 'Culture seekers' : adventure.type === 'sport' ? 'Active travelers' :
+              adventure.type === 'hike' ? 'Nature lovers' : 'Urban explorers' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="detail-meta">
+        <div class="meta-panel">
+          <h3>Quick details</h3>
+          <div class="meta-row">
+            <span>City</span>
+            <strong>{{ adventure.city }}</strong>
+          </div>
+          <div class="meta-row">
+            <span>Duration</span>
+            <strong>{{ adventure.duration }}</strong>
+          </div>
+          <div class="meta-row">
+            <span>Price</span>
+            <strong>{{ adventure.price }}</strong>
+          </div>
+          <div class="meta-row">
+            <span>Type</span>
+            <strong>{{ adventure.type }}</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="action-row">
+      <a routerLink="/discover" class="secondary-button">Back to all adventures</a>
+      <button type="button" class="primary-button">Reserve this adventure</button>
+    </div>
+  </section>
+
+  <ng-template #missing>
+    <div class="missing-card">
+      <h2>Adventure not found</h2>
+      <p>This adventure doesn’t exist or the link is invalid.</p>
+      <a routerLink="/discover" class="secondary-button">Return to discover</a>
+    </div>
+  </ng-template>
+</div>

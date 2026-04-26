@@ -1,0 +1,12 @@
+{
+    "terminal.integrated.profiles.windows": {
+  "PowerShell with Env": {
+    "source": "PowerShell",
+    "env": {
+      "ANTHROPIC_AUTH_TOKEN": "ollama",
+      "ANTHROPIC_BASE_URL": "http://localhost:11434"
+    }
+  }
+},
+"terminal.integrated.defaultProfile.windows": "PowerShell with Env"
+}

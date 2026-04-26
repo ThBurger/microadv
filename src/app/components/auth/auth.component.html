@@ -1,0 +1,29 @@
+<section class="auth">
+  <h2>Welcome back</h2>
+  <p class="muted">Login or create a new account to start generating adventures.</p>
+
+  <div class="forms">
+    <form class="box" (ngSubmit)="doLogin()">
+      <h3>Login</h3>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="loginEmail" name="loginEmail" required />
+      <label>Password</label>
+      <input type="password" [(ngModel)]="loginPassword" name="loginPassword" required />
+      <button class="btn primary" type="submit" [disabled]="loading()">Log in</button>
+    </form>
+
+    <form class="box" (ngSubmit)="doSignup()">
+      <h3>Create account</h3>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="signupEmail" name="signupEmail" required />
+      <label>Password</label>
+      <input type="password" [(ngModel)]="signupPassword" name="signupPassword" required />
+      <button class="btn" type="submit" [disabled]="loading()">Sign up</button>
+    </form>
+  </div>
+
+  <div class="messages">
+    <div class="success" *ngIf="message()">{{ message() }}</div>
+    <div class="error" *ngIf="error()">{{ error() }}</div>
+  </div>
+</section>

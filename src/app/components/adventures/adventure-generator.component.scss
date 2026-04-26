@@ -1,0 +1,39 @@
+:root{
+  --accent:#6c5ce7;
+  --muted:#6b7280;
+  --bg:#0f172a;
+  --card:#0b1220;
+}
+
+.generator{
+  max-width:960px;
+  margin:24px auto;
+  padding:20px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius:12px;
+  box-shadow:0 6px 24px rgba(11,18,32,0.6);
+  color:#e6eef8;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  h1{margin:0;font-size:1.5rem;color:var(--accent);}
+  .subtitle{color:var(--muted);margin:0;font-size:0.95rem}
+}
+
+.controls{display:flex;align-items:center;gap:12px;margin-top:16px;margin-bottom:12px}
+.btn{padding:10px 14px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#9b8bff);box-shadow:0 6px 18px rgba(108,92,231,0.12);border:none}
+.btn[disabled]{opacity:0.6;cursor:not-allowed}
+.status{margin-left:8px;color:var(--muted)}
+
+.empty{padding:20px;color:var(--muted)}
+.table-wrap{overflow:auto;margin-top:12px}
+table.adventures{width:100%;border-collapse:collapse}
+table.adventures th{text-align:left;padding:8px 10px;color:var(--muted);font-size:0.85rem}
+table.adventures td{padding:10px;border-top:1px solid rgba(255,255,255,0.04);font-size:0.95rem}
+tr:nth-child(even) td{background:rgba(255,255,255,0.01)}
